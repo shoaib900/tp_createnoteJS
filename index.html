@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Note we apps</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            min-height: 100vh;
+            width: 100%;
+            padding: 30px;
+            background:linear-gradient(red,green);
+        }
+        .container button{
+            width: 200px;
+            font-size: 20px;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+        }
+        .container button img{
+            width: 30px;
+            vertical-align: middle;
+        }
+        .notelist {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .notelist .input{
+            width: 300px;
+            height: 200px;
+            color: black;
+            font-weight: bolder;
+            background-color: white;
+            border-radius: 10px;
+            margin: 10px;
+            position: relative;
+            padding: 5px;
+
+        }
+        .notelist .input img{
+            width: 30px;
+            margin: 20px;
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            cursor: pointer;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Note app</h1>
+        <button class="btn"><img src="./assets/notes.png" alt="">add new note</button>
+
+        <div class="notelist">
+            <!-- <p class="input" contenteditable="true">
+                <img src="./assets/delete.jpg" alt="">
+            </p> -->
+        </div>
+    </div>
+
+    <script>
+
+        var notelist = document.querySelector(".notelist");
+        var notebtn = document.querySelector(".btn")
+
+        function getData(){
+            notelist.innerHTML = localStorage.getItem("keynotes")
+        }
+        getData();
+
+        function updateStorage(){
+            localStorage.setItem("keynotes", notelist.innerHTML)
+        }
+
+        notebtn.addEventListener("click",function(){
+            var inputbox = document.createElement("p")
+            var img = document.createElement("img");
+            inputbox.className = "input"
+            inputbox.setAttribute("contenteditable","true")
+            img.src = "./assets/delete.jpg";
+            // notelist.appendChild(inputbox).appendChild(img);
+            notelist.insertBefore(inputbox,notelist.children[0]).appendChild(img);
+            updateStorage();
+            console.log(inputbox, img)
+        })
+
+
+        notelist.addEventListener("click",function(e){
+            if(e.target.tagName === "IMG"){  
+                 e.target.parentElement.remove();
+                 updateStorage();
+            }else if(e.target.tagName=== "P"){
+                var allinput = document.querySelectorAll("p")
+
+                allinput.forEach(note=> {
+                    note.onkeyup = ()=>{
+                        updateStorage();
+                    }
+
+                })
+
+
+               
+            }
+        })
+    </script>
+    
+</body>
+</html>
